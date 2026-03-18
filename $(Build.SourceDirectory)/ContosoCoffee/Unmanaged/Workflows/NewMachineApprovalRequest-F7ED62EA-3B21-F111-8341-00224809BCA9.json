@@ -1,0 +1,269 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "contoso_sharedapprovals_c35d3"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "contoso_sharedcommondataserviceforapps_13d98"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "contoso_sharedoffice365_ed07a"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_teams": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "contoso_sharedteams_a7443"
+        },
+        "api": {
+          "name": "shared_teams"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "5ec58031-5dbc-40b0-a0b8-ac4feff48ad1"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "contoso_machineorder",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Start_and_wait_for_an_approval": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "36539fa1-4bed-4669-a2e7-dc4267c1456c"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_approvals",
+              "operationId": "StartAndWaitForAnApproval",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+            },
+            "parameters": {
+              "approvalType": "Basic",
+              "WebhookApprovalCreationInput/title": "New machine request for @{triggerOutputs()?['body/contoso_machinename']}, $@{triggerOutputs()?['body/contoso_price']}, Department Contribution: $@{triggerOutputs()?['body/contoso_departmentcontribution']} \nComments: @{triggerOutputs()?['body/contoso_comments']}",
+              "WebhookApprovalCreationInput/assignedTo": "@{triggerOutputs()?['body/contoso_approver']};",
+              "WebhookApprovalCreationInput/requestor": "@{triggerOutputs()?['body/contoso_requestedby']};",
+              "WebhookApprovalCreationInput/enableNotifications": true,
+              "WebhookApprovalCreationInput/enableReassignment": true
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Update_a_row": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "33330f34-baa4-42f3-bef7-26ab9ff7654d"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "contoso_machineorders",
+                  "recordId": "@triggerOutputs()?['body/contoso_machineorderid']",
+                  "item/contoso_approvalstatus": 330650000,
+                  "item/contoso_approveddate": "@utcNow()"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Send_an_email_(V2)": {
+              "runAfter": {
+                "Update_a_row": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "929a2434-4806-4efe-a6d1-5b04fad82506"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                },
+                "parameters": {
+                  "emailMessage/To": "@triggerOutputs()?['body/contoso_requestedby']",
+                  "emailMessage/Subject": "Your machine order has been approved!",
+                  "emailMessage/Body": "<p><span style=\"font-family: arial; font-size: 14px\">Your machine has been approved </span><span style=\"font-family: arial; font-size: 14px\">@{triggerOutputs()?['body/contoso_machinename']}</span><span style=\"font-family: arial; font-size: 14px\"><br>\nEstimated Ship Date: </span><span style=\"font-family: arial; font-size: 14px\">@{outputs('Update_a_row')?['body/contoso_estimatedshipdate']}</span><span style=\"font-family: arial; font-size: 14px\"><br>\n<br>\n</span><span style=\"font-family: arial; font-size: 14px\">@{outputs('Start_and_wait_for_an_approval')?['body/responseSummary']}</span><span style=\"font-family: arial; font-size: 14px\"></span></p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Post_message_in_a_chat_or_channel": {
+              "runAfter": {
+                "Send_an_email_(V2)": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "39053d77-dfe2-44ab-85bd-641211941ef4"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_teams",
+                  "operationId": "PostMessageToConversation",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                },
+                "parameters": {
+                  "poster": "Flow bot",
+                  "location": "Chat with Flow bot",
+                  "body/recipient": "@{triggerOutputs()?['body/contoso_requestedby']};",
+                  "body/messageBody": "<p><span style=\"font-size: 14px; font-family: arial\">Your machine was approved </span><span style=\"font-size: 14px; font-family: arial\">@{triggerOutputs()?['body/contoso_machinename']}</span><span style=\"font-size: 14px; font-family: arial\"><br>\nEstimated Ship Date: </span><span style=\"font-size: 14px; font-family: arial\">@{outputs('Update_a_row')?['body/contoso_estimatedshipdate']}</span><span style=\"font-size: 14px; font-family: arial\"><br>\n</span></p>"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          },
+          "runAfter": {
+            "Start_and_wait_for_an_approval": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Update_a_row_2": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "33330f34-baa4-42f3-bef7-26ab9ff7654d"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_commondataserviceforapps",
+                    "operationId": "UpdateOnlyRecord",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  },
+                  "parameters": {
+                    "entityName": "contoso_machineorders",
+                    "recordId": "@triggerOutputs()?['body/contoso_machineorderid']",
+                    "item/contoso_approvalstatus": 330650001,
+                    "item/contoso_approveddate": "@utcNow()"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Send_an_email_(V2)_2": {
+                "runAfter": {
+                  "Update_a_row_2": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "929a2434-4806-4efe-a6d1-5b04fad82506"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_office365",
+                    "operationId": "SendEmailV2",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                  },
+                  "parameters": {
+                    "emailMessage/To": "@triggerOutputs()?['body/contoso_requestedby']",
+                    "emailMessage/Subject": "Your machine order has been approved!",
+                    "emailMessage/Body": "<p><span style=\"font-family: arial; font-size: 14px\">Sorry, your request for &nbsp;</span><span style=\"font-family: arial; font-size: 14px\">@{triggerOutputs()?['body/contoso_machinename']}</span><span style=\"font-family: arial; font-size: 14px\"> was NOT APPROVED.<br>\n<br>\n</span><span style=\"font-family: arial; font-size: 14px\">@{outputs('Start_and_wait_for_an_approval')?['body/responseSummary']}</span><span style=\"font-family: arial; font-size: 14px\"></span></p>",
+                    "emailMessage/Importance": "Normal"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Post_message_in_a_chat_or_channel_2": {
+                "runAfter": {
+                  "Send_an_email_(V2)_2": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "3b1b4dcb-3180-4580-a0ef-4b174f4efdd2"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "host": {
+                    "connectionName": "shared_teams",
+                    "operationId": "PostMessageToConversation",
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams"
+                  },
+                  "parameters": {
+                    "poster": "Flow bot",
+                    "location": "Chat with Flow bot",
+                    "body/recipient": "@{triggerOutputs()?['body/contoso_requestedby']};",
+                    "body/messageBody": "<p><span style=\"font-size: 14px\">Your request for </span><span style=\"font-size: 14px\">@{triggerOutputs()?['body/contoso_machinename']}</span><span style=\"font-size: 14px\"> was NOT APPROVED<br>\n</span></p>"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            }
+          },
+          "expression": {
+            "equals": [
+              "@outputs('Start_and_wait_for_an_approval')?['body/outcome']",
+              "Approve"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "0ddb63b6-4cb3-4a88-93b8-5bc2b8455607"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

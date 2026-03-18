@@ -1,0 +1,191 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{66ee98d1-eccc-40ab-8529-1c7e0b32c8d4}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{19f0a7ac-75cc-46cd-b13d-188039f1fa5a}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{f8a8008d-ed84-4ae2-81fb-65b73135cdde}">
+          <labels>
+            <label description="Machine Requested" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{904e726d-2000-d758-4285-74a50bc4ea90}" name="StageStep3_section1" labelid="{d951eb77-0f03-4b9a-8646-db79a412517b}">
+                  <labels>
+                    <label description="Machine Requested" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a87dfd6a-2128-43fa-9fe4-30c1b383c94e}" showlabel="true" visible="true" labelid="{7503ad19-e576-489e-8a29-55f952f98c0c}">
+                        <labels>
+                          <label description="Request Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_requestdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="contoso_requestdate" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dd537fcb-98ae-4bd5-a144-3011463fe7e1}" showlabel="true" visible="true" labelid="{87a254b1-8174-4d08-a0b7-aa936ea61df4}">
+                        <labels>
+                          <label description="Approval Status" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_approvalstatus" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="contoso_approvalstatus" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fd04bdbe-05bd-4312-806e-73c9ef0c38d5}" showlabel="true" visible="true" labelid="{8b8cff2f-224e-45ea-b544-6ab306cd3b59}">
+                        <labels>
+                          <label description="Price" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_price" classid="{533b9e00-756b-4312-95a0-dc888637ac78}" datafieldname="contoso_price" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{ab19cdff-8384-4c97-b22c-bb8c844d8a25}" name="StageStep11" locklevel="0" expanded="true" visible="false" labelid="{6807809a-be9b-4780-97f8-ec0f44e9f172}">
+          <labels>
+            <label description="Capital Approval" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{723c0de9-550b-1b92-b541-d0272a21e82a}" name="StageStep11_section1" labelid="{fcf9cc2d-2dfc-48b2-bd7f-7c9276d82278}">
+                  <labels>
+                    <label description="Capital Approval" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7ab75024-9f14-4aa5-91a5-99be4f6c92cb}" showlabel="true" visible="true" labelid="{c45564c1-c78b-440b-8e79-3362175ea797}">
+                        <labels>
+                          <label description="Capital Approved" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_capitalapproved" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="contoso_capitalapproved" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{586bb99c-21f9-4cb0-83de-1956f7a8ea08}" name="StageStep15" locklevel="0" expanded="true" visible="false" labelid="{2227b152-6add-4551-9844-29192c91cc63}">
+          <labels>
+            <label description="Place Order" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{0b0608c3-67f6-26a1-4a18-6cddd07c2a52}" name="StageStep15_section1" labelid="{7c202e33-c50d-44b9-828f-0578152c4058}">
+                  <labels>
+                    <label description="Place Order" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{72291171-1427-4cf3-935a-3d511e065b30}" showlabel="true" visible="true" labelid="{b841c631-0ad0-4314-89c9-6e4a29553001}">
+                        <labels>
+                          <label description="Estimated Ship Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_estimatedshipdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="contoso_estimatedshipdate" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ddb5bbf9-a5fa-448b-bfdb-7c2c7faa17d8}" showlabel="true" visible="true" labelid="{47aa8051-df97-42ee-9ca1-0706fc8cc73a}">
+                        <labels>
+                          <label description="Supplier Order ID" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_supplierorderid" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="contoso_supplierorderid" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{b102a84e-2a0d-4217-a0d0-cbe7d9562c26}" name="StageStep21" locklevel="0" expanded="true" visible="false" labelid="{c8094349-6f40-49ac-ac35-6c0e44578d97}">
+          <labels>
+            <label description="Receive Machine" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{ffaaa482-8a7c-4c5e-b455-8affa03bf9fc}" name="StageStep21_section1" labelid="{eba74f81-965d-4c81-b60f-e30ce0f61a5a}">
+                  <labels>
+                    <label description="Receive Machine" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2f882563-152f-4ead-8190-877753aa2cf2}" showlabel="true" visible="true" labelid="{1f657c3c-0afc-4e20-a89d-365b91759a43}">
+                        <labels>
+                          <label description="Machine Received" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_machinereceived" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="contoso_machinereceived" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{864477ca-2e08-443b-8ab3-85a6ffac10d8}" showlabel="true" visible="true" labelid="{cf1e91f3-cebb-4dd2-bb37-56aed9ebb08f}">
+                        <labels>
+                          <label description="Machine Configured" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_machineconfigured" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="contoso_machineconfigured" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{1a7a38c2-524f-4261-b0a0-d85f30489bc1}" name="StageStep27" locklevel="0" expanded="true" visible="false" labelid="{2d14c6f3-1068-4c57-ba76-2d4f5e9164dc}">
+          <labels>
+            <label description="Distribute Machine" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{38319478-9bc5-6208-a39e-5574c3982cba}" name="StageStep27_section1" labelid="{570f7e20-2f8d-49cf-946b-72ad2ef89b52}">
+                  <labels>
+                    <label description="Distribute Machine" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8cda545c-58d7-48f8-a2ce-6180f79a6543}" showlabel="true" visible="true" labelid="{0d07dda9-dc77-443c-be8d-c6f9875dcb75}">
+                        <labels>
+                          <label description="Machine Delivered" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_machinedelivered" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="contoso_machinedelivered" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1ceedf2f-cfd7-4967-8496-b49e2b63535d}" showlabel="true" visible="true" labelid="{19286492-7f1b-46f8-b1a6-90d890b1f446}">
+                        <labels>
+                          <label description="Send Survey" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_contoso_machineorder_contoso_machineprocurementprocess:contoso_sendsurvey" classid="{67fac785-cd58-4f9f-abb3-4b7ddc6ed5ed}" datafieldname="contoso_sendsurvey" disabled="false" relationship="bpf_contoso_machineorder_contoso_machineprocurementprocess" isrequired="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

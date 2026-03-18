@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{f4e62135-291b-f111-8341-00224809bca9}" Name="Machine Procurement Process" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/MachineProcurementProcess-F4E62135-291B-F111-8341-00224809BCA9.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>100</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>contoso_machineprocurementprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>contoso_MachineOrder</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Machine Procurement Process" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{19f0a7ac-75cc-46cd-b13d-188039f1fa5a}">
+      <label languagecode="1033" description="Machine Requested" />
+    </steplabels>
+    <steplabels id="{a87dfd6a-2128-43fa-9fe4-30c1b383c94e}">
+      <label languagecode="1033" description="Request Date" />
+    </steplabels>
+    <steplabels id="{dd537fcb-98ae-4bd5-a144-3011463fe7e1}">
+      <label languagecode="1033" description="Approval Status" />
+    </steplabels>
+    <steplabels id="{fd04bdbe-05bd-4312-806e-73c9ef0c38d5}">
+      <label languagecode="1033" description="Price" />
+    </steplabels>
+    <steplabels id="{ab19cdff-8384-4c97-b22c-bb8c844d8a25}">
+      <label languagecode="1033" description="Capital Approval" />
+    </steplabels>
+    <steplabels id="{7ab75024-9f14-4aa5-91a5-99be4f6c92cb}">
+      <label languagecode="1033" description="Capital Approved" />
+    </steplabels>
+    <steplabels id="{586bb99c-21f9-4cb0-83de-1956f7a8ea08}">
+      <label languagecode="1033" description="Place Order" />
+    </steplabels>
+    <steplabels id="{72291171-1427-4cf3-935a-3d511e065b30}">
+      <label languagecode="1033" description="Estimated Ship Date" />
+    </steplabels>
+    <steplabels id="{ddb5bbf9-a5fa-448b-bfdb-7c2c7faa17d8}">
+      <label languagecode="1033" description="Supplier Order ID" />
+    </steplabels>
+    <steplabels id="{b102a84e-2a0d-4217-a0d0-cbe7d9562c26}">
+      <label languagecode="1033" description="Receive Machine" />
+    </steplabels>
+    <steplabels id="{2f882563-152f-4ead-8190-877753aa2cf2}">
+      <label languagecode="1033" description="Machine Received" />
+    </steplabels>
+    <steplabels id="{864477ca-2e08-443b-8ab3-85a6ffac10d8}">
+      <label languagecode="1033" description="Machine Configured" />
+    </steplabels>
+    <steplabels id="{1a7a38c2-524f-4261-b0a0-d85f30489bc1}">
+      <label languagecode="1033" description="Distribute Machine" />
+    </steplabels>
+    <steplabels id="{8cda545c-58d7-48f8-a2ce-6180f79a6543}">
+      <label languagecode="1033" description="Machine Delivered" />
+    </steplabels>
+    <steplabels id="{1ceedf2f-cfd7-4967-8496-b49e2b63535d}">
+      <label languagecode="1033" description="Send Survey" />
+    </steplabels>
+  </labels>
+</Workflow>
